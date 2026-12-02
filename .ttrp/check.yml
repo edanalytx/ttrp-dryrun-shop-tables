@@ -1,0 +1,6 @@
+# TTRP check file. Do not change this folder, .github/workflows/ttrp.yml or data/raw/.
+# TTRP compares them with the starter when you hand in, so the checks mean the same for everyone.
+starter: ttrp-starter-data-science-ml
+version: 1
+tests: python .ttrp/run_tests.py
+summary_line: "TTRP-TESTS passed=<n> failed=<n>"
