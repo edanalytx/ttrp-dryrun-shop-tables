@@ -43,8 +43,6 @@ def build(raw=RAW, out=OUT):
                                               products=('Product_ID', lambda s: set(s))).reset_index()
     done = orders[orders['Status'] == 'FULFILLED'].merge(per_order, on='Order_ID')
     done['month'] = done['Order_Date'].dt.to_period('M')
-    last_order = done.groupby('Customer_ID')['Order_Date'].max()
-
     rows = []
     for m in months[6:]:
         t = pd.Period(m, freq='M')
@@ -60,7 +58,7 @@ def build(raw=RAW, out=OUT):
                          'orders_6m': len(g6), 'units_3m': int(g3['units'].sum()), 'value_3m': v3,
                          'avg_order_value_3m': v3 / len(g3) if len(g3) else 0.0,
                          'active_months_6m': g6['month'].nunique(),
-                         'days_since_last_order': abs((start - last_order[cid]).days),
+                         'days_since_last_order': int((start - g6['Order_Date'].max()).days),
                          'distinct_products_3m': len(set().union(*g3['products'])) if len(g3) else 0,
                          'month_of_year': m[5:], 'buys_next_month': int(cid in buyers)})
     data = pd.DataFrame(rows, columns=COLUMNS)
