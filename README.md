@@ -42,3 +42,7 @@ The check prints a line like `TTRP-TESTS passed=12 failed=0`. A hand-in needs at
 - Use only the made-up data in `data/raw/`.
 - Never commit passwords, keys or tokens.
 - AI tools are allowed. Use the card's **Copy AI context** button, ask for hints first, and make sure you can explain every line you hand in.
+
+## Dataset
+
+Run `make data` to build `data/processed/customer_month.parquet`, then `make test`.
